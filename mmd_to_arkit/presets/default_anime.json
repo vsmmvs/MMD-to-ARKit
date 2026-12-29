@@ -1,0 +1,324 @@
+{
+  "profile_name": "Default Anime Full-Face (MMD -> ARKit 52)",
+  "version": "0.1.0",
+  "jaw_open_scale": 0.72,
+  "semantic_map": {
+    "あ": {
+      "jawOpen": 0.74,
+      "mouthLowerDownLeft": 0.28,
+      "mouthLowerDownRight": 0.28,
+      "mouthUpperUpLeft": 0.18,
+      "mouthUpperUpRight": 0.18,
+      "mouthFunnel": 0.12
+    },
+    "い": {
+      "jawOpen": 0.26,
+      "mouthStretchLeft": 0.72,
+      "mouthStretchRight": 0.72,
+      "mouthSmileLeft": 0.18,
+      "mouthSmileRight": 0.18,
+      "mouthUpperUpLeft": 0.36,
+      "mouthUpperUpRight": 0.36,
+      "mouthLowerDownLeft": 0.38,
+      "mouthLowerDownRight": 0.38
+    },
+    "う": {
+      "jawOpen": 0.28,
+      "mouthPucker": 0.68,
+      "mouthFunnel": 0.56,
+      "mouthRollLower": 0.20,
+      "jawForward": 0.10
+    },
+    "え": {
+      "jawOpen": 0.44,
+      "mouthStretchLeft": 0.40,
+      "mouthStretchRight": 0.40,
+      "mouthSmileLeft": 0.12,
+      "mouthSmileRight": 0.12,
+      "mouthLowerDownLeft": 0.28,
+      "mouthLowerDownRight": 0.28,
+      "mouthUpperUpLeft": 0.18,
+      "mouthUpperUpRight": 0.18
+    },
+    "お": {
+      "jawOpen": 0.62,
+      "mouthFunnel": 0.66,
+      "mouthPucker": 0.32,
+      "mouthRollLower": 0.16,
+      "mouthLowerDownLeft": 0.20,
+      "mouthLowerDownRight": 0.20
+    },
+    "ワ": {
+      "jawOpen": 0.90,
+      "mouthSmileLeft": 0.30,
+      "mouthSmileRight": 0.30,
+      "mouthUpperUpLeft": 0.18,
+      "mouthUpperUpRight": 0.18,
+      "mouthLowerDownLeft": 0.24,
+      "mouthLowerDownRight": 0.24,
+      "cheekSquintLeft": 0.22,
+      "cheekSquintRight": 0.22
+    },
+    "▲": {
+      "jawOpen": 0.56,
+      "mouthFrownLeft": 0.32,
+      "mouthFrownRight": 0.32,
+      "mouthRollLower": 0.32,
+      "mouthFunnel": 0.18,
+      "mouthPucker": 0.16
+    },
+    "∧": {
+      "jawOpen": 0.10,
+      "mouthFrownLeft": 0.62,
+      "mouthFrownRight": 0.62,
+      "mouthPucker": 0.22,
+      "mouthRollLower": 0.18
+    },
+    "□": {
+      "jawOpen": 0.68,
+      "mouthFrownLeft": 0.14,
+      "mouthFrownRight": 0.14,
+      "mouthLowerDownLeft": 0.18,
+      "mouthLowerDownRight": 0.18,
+      "mouthUpperUpLeft": 0.14,
+      "mouthUpperUpRight": 0.14
+    },
+    "ω": {
+      "mouthSmileLeft": 0.32,
+      "mouthSmileRight": 0.32,
+      "mouthUpperUpLeft": 0.22,
+      "mouthUpperUpRight": 0.22,
+      "mouthPressLeft": 0.16,
+      "mouthPressRight": 0.16,
+      "mouthPucker": 0.12
+    },
+    "ω□": {
+      "jawOpen": 0.62,
+      "mouthSmileLeft": 0.26,
+      "mouthSmileRight": 0.26,
+      "mouthUpperUpLeft": 0.22,
+      "mouthUpperUpRight": 0.22,
+      "mouthPucker": 0.10
+    },
+    "にやり": {
+      "mouthSmileLeft": 0.45,
+      "mouthSmileRight": 0.45,
+      "mouthDimpleLeft": 0.18,
+      "mouthDimpleRight": 0.18,
+      "cheekSquintLeft": 0.16,
+      "cheekSquintRight": 0.16
+    },
+    "にやり２": {
+      "mouthSmileLeft": 0.65,
+      "mouthSmileRight": 0.65,
+      "mouthDimpleLeft": 0.25,
+      "mouthDimpleRight": 0.25,
+      "mouthUpperUpLeft": 0.10,
+      "mouthUpperUpRight": 0.10,
+      "cheekSquintLeft": 0.24,
+      "cheekSquintRight": 0.24
+    },
+    "にっこり": {
+      "mouthSmileLeft": 0.72,
+      "mouthSmileRight": 0.72,
+      "cheekSquintLeft": 0.32,
+      "cheekSquintRight": 0.32,
+      "eyeSquintLeft": 0.18,
+      "eyeSquintRight": 0.18
+    },
+    "ぺろっ": {
+      "tongueOut": 1.0,
+      "jawOpen": 0.46,
+      "mouthRollLower": 0.20,
+      "mouthSmileLeft": 0.20,
+      "mouthSmileRight": 0.20
+    },
+    "口角上げ": {
+      "mouthSmileLeft": 0.52,
+      "mouthSmileRight": 0.52,
+      "mouthDimpleLeft": 0.18,
+      "mouthDimpleRight": 0.18,
+      "cheekSquintLeft": 0.15,
+      "cheekSquintRight": 0.15
+    },
+    "口角下げ": {
+      "mouthFrownLeft": 0.60,
+      "mouthFrownRight": 0.60,
+      "mouthLowerDownLeft": 0.16,
+      "mouthLowerDownRight": 0.16,
+      "mouthRollLower": 0.12
+    },
+    "口横広げ": {
+      "mouthStretchLeft": 0.65,
+      "mouthStretchRight": 0.65,
+      "mouthSmileLeft": 0.14,
+      "mouthSmileRight": 0.14
+    },
+    "まばたき": {
+      "eyeBlinkLeft": 1.0,
+      "eyeBlinkRight": 1.0,
+      "eyeSquintLeft": 0.08,
+      "eyeSquintRight": 0.08
+    },
+    "笑い": {
+      "eyeBlinkLeft": 0.84,
+      "eyeBlinkRight": 0.84,
+      "eyeSquintLeft": 0.55,
+      "eyeSquintRight": 0.55,
+      "cheekSquintLeft": 0.52,
+      "cheekSquintRight": 0.52,
+      "mouthSmileLeft": 0.18,
+      "mouthSmileRight": 0.18
+    },
+    "ウィンク": {
+      "eyeBlinkLeft": 0.98,
+      "eyeSquintLeft": 0.34,
+      "cheekSquintLeft": 0.38,
+      "mouthSmileLeft": 0.16,
+      "eyeWideRight": 0.08,
+      "browOuterUpRight": 0.10
+    },
+    "ウィンク右": {
+      "eyeBlinkRight": 0.98,
+      "eyeSquintRight": 0.34,
+      "cheekSquintRight": 0.38,
+      "mouthSmileRight": 0.16,
+      "eyeWideLeft": 0.08,
+      "browOuterUpLeft": 0.10
+    },
+    "ウィンク２": {
+      "eyeBlinkLeft": 0.92,
+      "eyeSquintLeft": 0.52,
+      "cheekSquintLeft": 0.48,
+      "mouthSmileLeft": 0.22,
+      "eyeWideRight": 0.08,
+      "browOuterUpRight": 0.12
+    },
+    "ｳｨﾝｸ２右": {
+      "eyeBlinkRight": 0.92,
+      "eyeSquintRight": 0.52,
+      "cheekSquintRight": 0.48,
+      "mouthSmileRight": 0.22,
+      "eyeWideLeft": 0.08,
+      "browOuterUpLeft": 0.12
+    },
+    "なごみ": {
+      "eyeBlinkLeft": 0.70,
+      "eyeBlinkRight": 0.70,
+      "eyeSquintLeft": 0.36,
+      "eyeSquintRight": 0.36,
+      "cheekSquintLeft": 0.24,
+      "cheekSquintRight": 0.24,
+      "browInnerUp": 0.10
+    },
+    "はぅ": {
+      "eyeBlinkLeft": 0.92,
+      "eyeBlinkRight": 0.92,
+      "eyeSquintLeft": 0.62,
+      "eyeSquintRight": 0.62,
+      "cheekSquintLeft": 0.30,
+      "cheekSquintRight": 0.30,
+      "browInnerUp": 0.32,
+      "browDownLeft": 0.22,
+      "browDownRight": 0.22
+    },
+    "びっくり": {
+      "eyeWideLeft": 0.85,
+      "eyeWideRight": 0.85,
+      "browInnerUp": 0.52,
+      "browOuterUpLeft": 0.58,
+      "browOuterUpRight": 0.58
+    },
+    "じと目": {
+      "eyeBlinkLeft": 0.34,
+      "eyeBlinkRight": 0.34,
+      "eyeSquintLeft": 0.24,
+      "eyeSquintRight": 0.24,
+      "browDownLeft": 0.22,
+      "browDownRight": 0.22
+    },
+    "ｷﾘｯ": {
+      "eyeSquintLeft": 0.32,
+      "eyeSquintRight": 0.32,
+      "browDownLeft": 0.42,
+      "browDownRight": 0.42,
+      "browOuterUpLeft": 0.14,
+      "browOuterUpRight": 0.14
+    },
+    "真面目": {
+      "browDownLeft": 0.42,
+      "browDownRight": 0.42,
+      "eyeSquintLeft": 0.12,
+      "eyeSquintRight": 0.12
+    },
+    "困る": {
+      "browInnerUp": 0.78,
+      "browDownLeft": 0.26,
+      "browDownRight": 0.26,
+      "eyeWideLeft": 0.08,
+      "eyeWideRight": 0.08
+    },
+    "にこり": {
+      "browInnerUp": 0.26,
+      "browOuterUpLeft": 0.34,
+      "browOuterUpRight": 0.34,
+      "eyeSquintLeft": 0.16,
+      "eyeSquintRight": 0.16,
+      "cheekSquintLeft": 0.20,
+      "cheekSquintRight": 0.20,
+      "mouthSmileLeft": 0.14,
+      "mouthSmileRight": 0.14
+    },
+    "怒り": {
+      "browDownLeft": 0.85,
+      "browDownRight": 0.85,
+      "browOuterUpLeft": 0.18,
+      "browOuterUpRight": 0.18,
+      "eyeSquintLeft": 0.20,
+      "eyeSquintRight": 0.20,
+      "noseSneerLeft": 0.14,
+      "noseSneerRight": 0.14
+    },
+    "上": {
+      "browInnerUp": 0.58,
+      "browOuterUpLeft": 0.72,
+      "browOuterUpRight": 0.72
+    },
+    "下": {
+      "browDownLeft": 0.75,
+      "browDownRight": 0.75
+    },
+    "左上": {
+      "browOuterUpLeft": 0.75,
+      "browInnerUp": 0.28
+    },
+    "右上": {
+      "browOuterUpRight": 0.75,
+      "browInnerUp": 0.28
+    },
+    "左下": {
+      "browDownLeft": 0.75
+    },
+    "右下": {
+      "browDownRight": 0.75
+    }
+  },
+  "anime_clamps": {
+    "noseSneerLeft": 0.25,
+    "noseSneerRight": 0.25,
+    "mouthShrugUpper": 0.28,
+    "mouthShrugLower": 0.32,
+    "mouthRollUpper": 0.35,
+    "mouthRollLower": 0.55,
+    "jawForward": 0.28,
+    "jawLeft": 0.22,
+    "jawRight": 0.22,
+    "mouthLeft": 0.20,
+    "mouthRight": 0.20,
+    "mouthPucker": 0.88,
+    "mouthFunnel": 0.90,
+    "mouthPressLeft": 0.72,
+    "mouthPressRight": 0.72,
+    "cheekPuff": 0.40
+  }
+}

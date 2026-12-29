@@ -1,0 +1,4 @@
+interface:
+  display_name: "MMD 面部表演与镜头复查"
+  short_description: "对齐人声、编排歌词情绪，在同机位检查眉眼、口型和远近景过渡"
+  default_prompt: "用 $mmd-facial-performance 对齐我的人声和口型，设置情绪提示并检查同机位远近景对比。"

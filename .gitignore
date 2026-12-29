@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Blender backups & temp files
+*.blend1
+*.blend2
+*.blend@
+
+# Build & local test outputs
+dist/
+build/
+test_output/
+*.zip
+*.fbx
+*.anim
+*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local artwork, motion, audio and credentials
+*.blend
+*.vmd
+*.pmx
+*.pmd
+*.mp3
+*.mp4
+*.wav
+*.flac
+*.lrc
+.env
+.env.*
+.venv/

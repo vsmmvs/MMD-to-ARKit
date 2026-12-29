@@ -1,0 +1,199 @@
+{
+  "source": "AI-SPEAK v1.0, Stojicic, Bosnjak, Petrovic, Jovanovic, Suzic & Nosek (2026)",
+  "url": "https://doi.org/10.5281/zenodo.20310208",
+  "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Derived joint expression, median blink, fixation, long-hold, gaze and brow timing and normalized phoneme means, no individual recordings.",
+  "clips": 808,
+  "frames": 273120,
+  "fps": 60,
+  "blink_count": 450,
+  "gaze": {
+    "up": {
+      "count": 199,
+      "travel_s": 0.05,
+      "lid_half_lag_s": 0.05,
+      "median_delta": [
+        0.11375,
+        -0.02875,
+        0.0195,
+        0.11225
+      ]
+    },
+    "down": {
+      "count": 277,
+      "travel_s": 0.05,
+      "lid_half_lag_s": 0.0,
+      "median_delta": [
+        -0.1105,
+        0.05475,
+        -0.00575,
+        -0.01625
+      ]
+    },
+    "horizontal": {
+      "count": 115,
+      "travel_s": 0.05
+    }
+  },
+  "expression": {
+    "count": 1290,
+    "joint": 172,
+    "corner": {
+      "offset_s": 0.0,
+      "width_s": 0.35
+    },
+    "inner": {
+      "offset_s": -0.01667,
+      "width_s": 0.5
+    },
+    "cheek": {
+      "offset_s": 0.03333,
+      "width_s": 0.43333
+    }
+  },
+  "focus": {
+    "windows": 1249,
+    "paired_fraction": 1.0,
+    "move_100ms_median": 0.00707,
+    "peak_100ms_median": 0.0289,
+    "radius_p75": 0.04362,
+    "lid_range_p75": [
+      0.0495,
+      0.017,
+      0.06067
+    ],
+    "horizontal_difference_median": 0.00067
+  },
+  "rhythm": {
+    "hold_count": 5175,
+    "hold_quartiles": [
+      [
+        0.00478,
+        0.01165,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.00717,
+        0.01845,
+        0.015,
+        0.0,
+        0.0
+      ],
+      [
+        0.01015,
+        0.027,
+        0.033,
+        0.03225,
+        0.0715
+      ]
+    ],
+    "close_half_s": [
+      0.03333,
+      0.05,
+      0.06667
+    ],
+    "open_half_s": [
+      0.05,
+      0.05,
+      0.06667
+    ],
+    "interval_count": 160,
+    "interval_s": [
+      1.02917,
+      1.59167,
+      2.30833
+    ]
+  },
+  "brow_half_width_s": {
+    "inner": 0.4167,
+    "outer": 0.3833,
+    "down": 0.4833
+  },
+  "brow_peak_counts": {
+    "inner": 579,
+    "outer": 109,
+    "down": 756
+  },
+  "blink_tail_delta_p90": 0.032,
+  "blink_peak": 9,
+  "blink": [
+    0.001,
+    0.001,
+    0.002,
+    0.0065,
+    0.038,
+    0.0775,
+    0.203,
+    0.5168,
+    0.842,
+    0.889,
+    0.836,
+    0.616,
+    0.4218,
+    0.298,
+    0.213,
+    0.167,
+    0.139,
+    0.118,
+    0.103,
+    0.09,
+    0.082,
+    0.0735
+  ],
+  "phoneme_counts": {
+    "A": 3423,
+    "I": 2586,
+    "U": 1422,
+    "E": 2891,
+    "O": 3056,
+    "M": 1130,
+    "P": 902,
+    "B": 543
+  },
+  "vowel_order": [
+    "A",
+    "I",
+    "U",
+    "E",
+    "O"
+  ],
+  "vowels": {
+    "jawOpen": [
+      1.0,
+      0.5995,
+      0.341,
+      0.9237,
+      0.8367
+    ],
+    "mouthPucker": [
+      0.0,
+      0.0273,
+      1.0,
+      0.0114,
+      0.5454
+    ],
+    "mouthFunnel": [
+      0.3514,
+      0.425,
+      0.6633,
+      0.3845,
+      1.0
+    ],
+    "mouthSmile": [
+      0.9386,
+      0.7121,
+      0.0,
+      1.0,
+      0.0026
+    ],
+    "mouthLowerDown": [
+      0.985,
+      0.8078,
+      0.0837,
+      1.0,
+      0.3097
+    ]
+  }
+}
