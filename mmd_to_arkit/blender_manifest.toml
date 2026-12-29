@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "mmd_to_arkit"
-version = "0.15.0"
+version = "0.17.0"
 name = "MMD to ARKit Facial Uplifter"
 tagline = "Convert MMD facial animation to ARKit for Unity and Unreal"
 maintainer = "vsmmvs"

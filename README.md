@@ -2,7 +2,7 @@
 
 将 MMD 表情和口型 Action 转成 ARKit 52 通道动画，支持角色标定、眼骨视线、演唱表情和镜头远近自适应。可在 Blender 内预览，也可导出给 Unity 和 Unreal Engine。
 
-**[下载 Blender 插件](https://github.com/vsmmvs/MMD-to-ARKit/releases/download/v0.15.0/mmd_to_arkit-v0.15.0.zip)** · **[下载面部表演 Skill](https://github.com/vsmmvs/MMD-to-ARKit/releases/download/v0.15.0/mmd-facial-performance-v0.15.0.zip)** · [版本说明](https://github.com/vsmmvs/MMD-to-ARKit/releases/tag/v0.15.0)
+已发布的 v0.15.0 安装包 · **[下载 Blender 插件](https://github.com/vsmmvs/MMD-to-ARKit/releases/download/v0.15.0/mmd_to_arkit-v0.15.0.zip)** · **[下载面部表演 Skill](https://github.com/vsmmvs/MMD-to-ARKit/releases/download/v0.15.0/mmd-facial-performance-v0.15.0.zip)** · [版本说明](https://github.com/vsmmvs/MMD-to-ARKit/releases/tag/v0.15.0)
 
 | 组件 | 负责什么 | 何时需要 |
 | --- | --- | --- |
@@ -12,9 +12,13 @@
 
 插件运行不需要 Codex、其他面部 Skill 或联网服务。人声分离、自动理解歌词、舞蹈重定向、透眉材质和视频渲染均不在插件的自动转换范围内。仓库不附带角色、动作、原曲或歌词。
 
+## main 分支 · v0.17.0
+
+当前源码包含 v0.16 和 v0.17 的六项表演控制。它们默认均为 0，沿用 v0.15 的表演设置。使用新控件时先在独立 Action 里对照效果。
+
 ## 在 Blender 中使用
 
-扩展声明最低 Blender 4.4，开发验证使用 Blender 5.2。请下载 Release 中的 mmd_to_arkit-v0.15.0.zip，在偏好设置中选择「从磁盘安装」并启用扩展。GitHub 的 Source code 压缩包包含整个仓库，不能直接作为插件安装。
+扩展声明最低 Blender 4.4，开发验证使用 Blender 5.2。安装当前源码版时，先在仓库根目录运行 `python tools/build_zip.py`，在偏好设置中选择「从磁盘安装」，选取 `dist/mmd_to_arkit-v0.17.0.zip` 并启用扩展。GitHub 的 Source code 压缩包包含整个仓库，不能直接作为插件安装。
 
 1. 用自己的工作流（例如 mmd_tools）导入动作。目标面部网格需要已有的 ARKit 形态键，插件不会创建缺失的网格变形。兼有 MMD 表情键时可做几何标定。
 2. 在 3D 视图按 N，打开「MMD→ARKit」，自动识别或手选头部网格和主表情 Action。独立口型可指定为口型覆盖 Action。
@@ -22,6 +26,26 @@
 4. 点击「自动标定角色形态键」，选择活力偶像、自然对话、克制二次元或强面捕预设。第一次可先选一小段，给输出 Action 起一个独立的名字。
 5. 点击「生成 / 更新 ARKit 整脸动画」。更新会重写指定的输出 Action，保留手修版时请换名。通过「预览原 MMD」与「预览 ARKit」切换复核。
 6. 按目标平台选择 Unity 动画、FBX、通用 JSON 或 LiveLink CSV。UE 导入脚本见 [ue_import_arkit_curves.py](tools/ue_import_arkit_curves.py)。
+
+### 视线落定与演唱细节（v0.16）
+
+在「表情与时序」中，选用活力偶像预设、有效眼骨视线和已标定角色后，按以下顺序在新 Action 中试调。测试时各项可先开到 1，再根据同机位回放减弱。
+
+| 控制 | 使用条件与效果 |
+| --- | --- |
+| 视线落定与眼睑 | 需要眼部、自然眉眼、眼睑跟随、注视放松及有效视线。写入 eyeLook 时在双眼共同行程末端减速。保留眼骨转动时关闭写入，仍可得到眼睑响应 |
+| 乐句起落 | 开启乐句情绪联动，嘴部与眼部均启用。选少量重音，使眉心先起、嘴角跟随、脸颊稍后放松。没有人声时沿用原口型的乐句线索 |
+| 演唱轻重与收尾 | 选好人声文件并启用演唱联动。在换气处放松下颌和嘴唇，开启景别自适应后还会根据嘴角剩余行程控制远景增量 |
+
+保存对比时使用独立的动作名称。详见[分阶段对照](skills/mmd-facial-performance/references/stages.md)。
+
+### 主动注视和乐句性格（v0.17）
+
+1. **角色眼周适配**。先重新标定目标网格。若脸颊行程弱，下眼睑会在睁眼笑时分担部分变化。旧配置缺少行程数据时跳过这一步。
+2. **主动注视**。使用有效的源眼骨、自然眉眼和视线联动。启用写入 eyeLook 后双眼共同提前转向，可通过演唱 JSON 指定方向和停留时间。保留原眼骨时关闭写入，只让眼睑响应。
+3. **乐句性格**。开启乐句情绪联动，指定人声文件并打开演唱表现力。按人声重音、情绪或显式标注区分不同乐句的眉眼和笑意。
+
+可选的注视和乐句提示使用整曲秒数，详见 [表演编排与复查](skills/mmd-facial-performance/references/direction.md)。
 
 ### 远近景自适应
 
@@ -41,7 +65,7 @@
 
 ## 在 Codex 中使用 Skill
 
-单独下载 Skill 包，将解压得到的 mmd-facial-performance 文件夹放入个人的 ~/.codex/skills/，或项目的 .agents/skills/。确认 SKILL.md 位于该文件夹的第一层。新会话中可以这样调用：
+使用当前版本时，将仓库里的 `skills/mmd-facial-performance` 文件夹放入个人的 ~/.codex/skills/，或项目的 .agents/skills/。确认 SKILL.md 位于该文件夹的第一层。在新会话中可以按下面的方式调用。
 
 > 用 $mmd-facial-performance 检查主唱第一句的口型偏移，保留眼球轨迹，比较拉远前后眉毛与嘴角的变化，输出同机位对照。
 

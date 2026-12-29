@@ -448,6 +448,32 @@ def _fit_region(
     return geo_map, r2_map, empty_keys
 
 
+def measure_expression_travel(deltas):
+    """Robust travel relative to blink on the same rig, independent of scene units.
+
+    Use several vertices to reject isolated mesh errors. The least mobile side
+    never determines a separate angular gain for one eye.
+    """
+    result = {}
+    for key in ('eyeBlink', 'eyeSquint', 'cheekSquint', 'eyeWide', 'browOuterUp',
+                'eyeLookIn', 'eyeLookOut', 'eyeLookUp', 'eyeLookDown'):
+        travel = []
+        for side in ('Left', 'Right'):
+            delta = deltas.get(key + side)
+            if delta is None:
+                break
+            lengths = np.linalg.norm(delta, axis=1)
+            count = min(12, len(lengths))
+            if not count:
+                break
+            travel.append(float(np.median(np.partition(lengths, -count)[-count:])))
+        if len(travel) == 2 and np.isfinite(travel).all() and min(travel) > 0.:
+            result[key] = sum(travel) * .5
+    if 'eyeBlink' not in result:
+        return {}
+    return {k: round(v / result['eyeBlink'], 6) for k, v in result.items()}
+
+
 def calibrate_from_mesh(
     mesh_obj: Any,
     base_profile: MappingProfile | None = None,
@@ -504,5 +530,6 @@ def calibrate_from_mesh(
     )
     result.eye_bone_deg_per_unit = eye_dpu
     result.eye_calibration_info = eye_meta
+    result.eye_calibration_info['expression_travel'] = measure_expression_travel(key_deltas)
 
     return result

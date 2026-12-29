@@ -77,7 +77,7 @@ def _smile_accents(joy, stress, gain, blink, asymmetry, fps):
     return result
 
 
-def apply_framing(curves, sizes, fps, cfg, score, authored_brows, conflict, smooth):
+def apply_framing(curves, sizes, fps, cfg, score, authored_brows, conflict, smooth, singing=0.):
     """Modify only large-scale expression shapes. Input values are already solved."""
     sizes = np.asarray(sizes, dtype=float)
     if sizes.shape != (len(curves['jawOpen']),) or not np.isfinite(sizes).all():
@@ -118,12 +118,27 @@ def apply_framing(curves, sizes, fps, cfg, score, authored_brows, conflict, smoo
         room = low(_ease((.32 - rounded) / .26), .045) * _ease((.46 - rounded) / .18)
         space = weight * room * _ease((.30 - curves['mouthClose']) / .28)
         opening = _ease((curves['jawOpen'] - .10) / .34)
+        accent_space = space
+        voice_mix = 0.
+        if singing and score is not None:
+            activity, stress, warmth, tender = score
+            voice_mix = singing * _ease(low(activity, .08) / .65)
+            intent = low(activity * (.54 * stress + .46 * warmth - .23 * tender), .079)
+            emphasis = .40 + .60 * _ease((intent - .19) / .76)
+            accent_space = space * (1. - voice_mix * (1. - emphasis))
         for side in ('Left', 'Right'):
-            add('mouthSmile' + side, .32 * space)
-            add('mouthDimple' + side, .14 * space)
-            add('mouthStretch' + side, .19 * space)
-            add('mouthUpperUp' + side, .12 * space * opening)
-        add('jawOpen', .13 * space * opening)
+            extra = .32 * space
+            if singing:
+                # Spend a fraction of the remaining travel. Do not flatten
+                # distinct peaks against the shape key's hard stop.
+                room = np.maximum(0., 1. - curves['mouthSmile' + side])
+                amount = np.minimum(.32, .81 * room) * accent_space
+                extra += voice_mix * (amount - extra)
+            add('mouthSmile' + side, extra)
+            add('mouthDimple' + side, .14 * accent_space)
+            add('mouthStretch' + side, .19 * accent_space)
+            add('mouthUpperUp' + side, .12 * accent_space * opening)
+        add('jawOpen', .13 * accent_space * opening)
 
     if not cfg.include_eyes:
         return

@@ -70,3 +70,49 @@ def load_score(path, seconds):
         return np.array([activity, stress, warmth, tender])
     except (KeyError, TypeError, EOFError, wave.Error, OverflowError) as exc:
         raise ValueError("无效的表演文件，请选用配套 JSON 或 16 位人声 WAV") from exc
+
+
+
+def load_direction(path, seconds):
+    """Optional independent gaze and acting beats in a facial-score-1 file."""
+    path = Path(path)
+    if path.suffix.lower() == '.wav':
+        return None
+    rows = json.loads(path.read_text(encoding='utf-8-sig')).get('direction', [])
+    if not isinstance(rows, list):
+        raise ValueError('direction 需要事件列表')
+    if not rows:
+        return None
+    seconds = np.asarray(seconds, dtype=float)
+    out = np.zeros((8, len(seconds)))
+    modes = ('playful', 'bright', 'release', 'soft')
+
+    def ramp(t):
+        u = np.clip(t, 0., 1.)
+        return u * u * (3. - 2. * u)
+
+    for row in rows:
+        try:
+            at = float(row['time'])
+            attack, hold, fade = [float(row.get(k, v)) for k, v in
+                                  [('attack', .12), ('hold', .13), ('fade', .23)]]
+            vec = np.array([float(row.get(k, 0.)) for k in ('yaw', 'pitch', 'contact', 'lift')])
+            mode = row.get('mode')
+            weight = float(row.get('weight', 1.))
+            if (not np.isfinite([at, attack, hold, fade, weight, *vec]).all()
+                    or min(at, hold) < 0. or min(attack, fade) < .05
+                    or abs(vec[0]) > 4. or abs(vec[1]) > 2.5 or not 0. <= vec[2] <= 1.
+                    or abs(vec[3]) > 1. or not 0. <= weight <= 1.
+                    or (mode is not None and mode not in modes)):
+                raise ValueError
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            raise ValueError('无效的注视或乐句事件，请检查时间、方向和强度') from exc
+        t = seconds - at
+        envelope = ramp(1. + t / attack) * ramp(1. + (hold - t) / fade) * weight
+        out[:4] += vec[:, None] * envelope
+        if mode is not None:
+            out[4 + modes.index(mode)] += envelope
+    bounds = np.array([4., 2.5, 1., 1.])[:, None]
+    out[:4] = np.clip(out[:4], -bounds, bounds)
+    out[4:] /= np.maximum(1., out[4:].sum(axis=0))
+    return out

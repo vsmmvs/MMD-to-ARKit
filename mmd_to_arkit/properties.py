@@ -128,6 +128,36 @@ class MMD2ARKitSettings(bpy.types.PropertyGroup):
     )
 
     # --- Liveliness Engine (v0.2) ---
+    expression_fit: FloatProperty(
+        name="角色眼周适配",
+        description="按已标定的变形行程，让下睑分担弱脸颊的笑意。旧配置请先重新标定",
+        default=0., min=0., max=1.,
+    )
+    active_attention: FloatProperty(
+        name="主动注视",
+        description="让双眼提前转向并带动眼睑，可读取演唱文件中的注视提示。保留眼骨时只调眼睑",
+        default=0., min=0., max=1.,
+    )
+    phrase_character: FloatProperty(
+        name="乐句性格",
+        description="根据演唱提示区分俏皮、明亮、绽放和轻柔。没有分句标注时使用人声强弱和情绪",
+        default=0., min=0., max=1.,
+    )
+    gaze_response: FloatProperty(
+        name="视线落定与眼睑",
+        description="在写入视线时柔化双眼行程末端。转视后下睑轻收再松开，持续闭眼时脸颊跟随发声。需要有效眼骨视线",
+        default=0., min=0., max=1.,
+    )
+    phrase_detail: FloatProperty(
+        name="乐句起落",
+        description="稀疏重音前眉心先起，嘴角和脸颊稍后跟随。保留原强眉姿，左右时差受不对称强度控制",
+        default=0., min=0., max=1.,
+    )
+    singing_detail: FloatProperty(
+        name="演唱轻重与收尾",
+        description="人声收尾时轻收下颌并保留脸颊余韵。开启景别自适应后，按剩余行程分配远景笑容增量",
+        default=0., min=0., max=1.,
+    )
     adaptive_expression: BoolProperty(
         name="远近景自适应表情", default=False,
         description="烘焙时逐帧读取场景相机和左右眼骨，远景加强表情，近景保持原幅度。更改机位后请重新生成",
@@ -401,6 +431,12 @@ class MMD2ARKitSettings(bpy.types.PropertyGroup):
             held_focus=self.held_focus,
             stable_blink=self.stable_blink,
             phrase_expression=self.phrase_expression,
+            gaze_response=self.gaze_response,
+            expression_fit=self.expression_fit,
+            active_attention=self.active_attention,
+            phrase_character=self.phrase_character,
+            phrase_detail=self.phrase_detail,
+            singing_detail=self.singing_detail,
             vocal_strength=self.vocal_strength,
             distance_strength=self.distance_strength if self.adaptive_expression else 0.,
             distance_smile=self.distance_smile,

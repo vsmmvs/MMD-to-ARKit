@@ -26,7 +26,7 @@ from .exporters import (
 )
 from .gaze import read_armature_eye_angles, read_vmd_eye_angles
 from .solver import solve_mmd_to_arkit
-from .vocal import load_score
+from .vocal import load_score, load_direction
 from .framing import sample_framing
 
 
@@ -409,7 +409,7 @@ class MMD2ARKIT_OT_convert(bpy.types.Operator):
                     gaze_angles_deg = (yaw_d, pitch_up_d)
                     gaze_tag = f"骨架眼骨({','.join(gstats['bones_found'])})"
 
-        vocal_score = None
+        vocal_score = direction = None
         if (props.vocal_path.strip() and cfg.vocal_strength > 0. and cfg.phrase_expression > 0.
                 and cfg.include_eyes and cfg.include_mouth and cfg.natural_brow_gaze
                 and min(cfg.eye_gaze_strength, cfg.performance_strength, cfg.capture_strength,
@@ -420,7 +420,12 @@ class MMD2ARKIT_OT_convert(bpy.types.Operator):
             else:
                 try:
                     path = bpy.path.abspath(props.vocal_path.strip())
-                    vocal_score = load_score(path, (frames - props.vocal_start) / fps)
+                    seconds = (frames - props.vocal_start) / fps
+                    vocal_score = load_score(path, seconds)
+                    if cfg.active_attention or cfg.phrase_character:
+                        direction = load_direction(path, seconds)
+                        if direction is not None:
+                            gaze_tag += "/表演编排"
                 except (ValueError, OSError) as exc:
                     self.report({"ERROR"}, f"无法读取人声或情绪文件，请检查格式和路径 {exc}")
                     return {"CANCELLED"}
@@ -440,6 +445,7 @@ class MMD2ARKIT_OT_convert(bpy.types.Operator):
         arkit_curves = solve_mmd_to_arkit(
             framing=framing,
             vocal_score=vocal_score,
+            direction=direction,
             mmd_curves=mmd_curves,
             fps=fps,
             profile=profile,

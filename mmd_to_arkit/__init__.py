@@ -5,7 +5,7 @@ from __future__ import annotations
 bl_info = {
     "name": "MMD to ARKit Facial Uplifter",
     "author": "vsmmvs",
-    "version": (0, 15, 0),
+    "version": (0, 17, 0),
     "blender": (4, 4, 0),
     "location": "View3D > Sidebar (N) > MMD→ARKit",
     "description": "Convert stiff MMD facial & lip animations into lively 52-channel ARKit curves for Unity & Unreal Engine",

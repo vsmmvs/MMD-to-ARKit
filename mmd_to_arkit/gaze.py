@@ -302,6 +302,7 @@ def angles_to_arkit_eye_look(
     fallback_max_yaw_deg: float = 10.0,
     gain: float = 1.0,
     paired_limits: bool = False,
+    soft_limit: float = 0.,
 ) -> dict[str, np.ndarray]:
     """Convert physical eyeball angles (deg) to all 8 ARKit eyeLook* weights.
 
@@ -325,7 +326,15 @@ def angles_to_arkit_eye_look(
         # to independent shape-key weights. Otherwise only one eye keeps moving.
         def limit(angle, first, second, fallback):
             reach = max(1.0, min(dpu.get(first, fallback), dpu.get(second, fallback)))
-            return np.minimum(angle, reach)
+            hard = np.minimum(angle, reach)
+            if soft_limit <= 0.:
+                return hard
+            # One shoulder in physical degrees for BOTH eyes. Leave the
+            # central 80% exactly calibrated, approach the stop monotonically.
+            width = .20 * reach
+            excess = np.maximum(0., angle - (reach - width))
+            soft = np.minimum(angle, reach - width) + width * excess / np.hypot(width, excess)
+            return hard + min(1., soft_limit) * (soft - hard)
 
         pos_yaw = limit(pos_yaw, "eyeLookOutLeft", "eyeLookInRight", fb_yaw)
         neg_yaw = limit(neg_yaw, "eyeLookInLeft", "eyeLookOutRight", fb_yaw)

@@ -32,6 +32,8 @@ from .constants import (
 )
 from .gaze import angles_to_arkit_eye_look
 from .framing import apply_framing
+from .performance import phrase_timing, settle_lids, singing_release
+from .attention import support_cheeks, direct_angles, attention_lids, phrase_acting
 from .capture import (BROW_WIDTHS, EXPRESSION, FOCUS, GAZE_TIMING, HOLD_DISPLACEMENT, blink_rhythm,
                       shape_lids, spread_cue, vowel_targets)
 
@@ -136,6 +138,12 @@ class SolverConfig:
     vocal_strength: float = 1.0
     distance_strength: float = 0.0
     distance_smile: bool = True
+    gaze_response: float = 0.
+    phrase_detail: float = 0.
+    singing_detail: float = 0.
+    expression_fit: float = 0.
+    active_attention: float = 0.
+    phrase_character: float = 0.
 
 
 def _idx(name: str) -> int:
@@ -834,6 +842,7 @@ def solve_mmd_to_arkit(
     write_eye_look_curves: bool = True,
     vocal_score: np.ndarray | None = None,
     framing: np.ndarray | None = None,
+    direction: np.ndarray | None = None,
 ) -> dict[str, np.ndarray]:
     """Convert sampled MMD morph curves (+ optional physical eye-bone angles) to ARKit 52 curves."""
     prof = profile if profile is not None else load_default_profile()
@@ -854,6 +863,10 @@ def solve_mmd_to_arkit(
     if n_frames == 0:
         return {name: np.zeros(0, dtype=np.float64) for name in ARKIT_52}
 
+    if direction is not None and (direction.shape != (8, n_frames) or not np.isfinite(direction).all()):
+        raise ValueError("Expected eight finite direction tracks")
+    rig_travel = prof.eye_calibration_info.get('expression_travel', {})
+    attention_mix = 0.
     canonical_mmd: dict[str, np.ndarray] = {}
     for raw_name, curve in mmd_curves.items():
         arr = np.asarray(curve, dtype=np.float64)
@@ -1088,6 +1101,7 @@ def solve_mmd_to_arkit(
 
     attention_velocity = np.zeros(n_frames)
     link = 0.0
+    gaze_response = 0.
     focus_power = 0.0
     vertical_targets = {}
     has_source_gaze = False
@@ -1171,6 +1185,7 @@ def solve_mmd_to_arkit(
         if natural and (has_angle_gaze or has_norm_gaze) and lt and cfg.eye_gaze_strength > 0 and n_frames > 4:
             link = float(np.clip(cfg.gaze_lid_link, 0, 1)) * min(1., capture * ed * 1.5)
         relax = float(np.clip(cfg.fixation_relax, 0., 1.)) * link
+        gaze_response = relax * float(np.clip(cfg.gaze_response, 0., 1.))
         continuity = relax if cfg.stable_blink else 0.
         if link:
             before_saccade = arkit[:, [blink_l_idx, blink_r_idx]].copy()
@@ -1284,6 +1299,11 @@ def solve_mmd_to_arkit(
                 # Replace the previous return glance instead of stacking two events.
                 adjusted = tuple(new + (1. - focus_power) * (prev - src)
                                  for new, prev, src in zip(adjusted, actual, focus_angles))
+            attention_mix = link * float(np.clip(cfg.active_attention, 0., 1.))
+            directed = adjusted if focus_power and write_eye_look_curves else actual
+            if attention_mix and write_eye_look_curves:
+                directed = direct_angles(directed, before_saccade, fps, attention_mix, rig_travel,
+                                         direction, _smooth_gaussian_1d)
             # Keep the v0.10 lid baseline independent of the small iris
             # correction. Otherwise its speed can trigger another wide pulse.
             linked_target = angles_to_arkit_eye_look(
@@ -1296,13 +1316,14 @@ def solve_mmd_to_arkit(
                 # The gaze target persists behind a blink. Retire horizontal
                 # travel only during a sustained closure. Vertical keys also
                 # move lids on some rigs, so continue to guard those per eye.
-                if link and not focus_power:
+                if link and not focus_power and not gaze_response and not attention_mix:
                     output_look = {k: v.copy() for k, v in linked_target.items()}
                 else:
-                    angles = adjusted if focus_power else (yaw_deg, pitch_up_deg)
+                    angles = directed if link else (yaw_deg, pitch_up_deg)
                     output_look = angles_to_arkit_eye_look(
                         *angles, dpu_map, fallback_max_yaw_deg=fb_deg,
                         gain=float(np.clip(cfg.eye_gaze_strength, 0., 1.8)), paired_limits=True,
+                        soft_limit=gaze_response,
                     )
                 for side, index in (("Left", blink_l_idx), ("Right", blink_r_idx)):
                     lid = arkit[:, index]
@@ -1719,12 +1740,36 @@ def solve_mmd_to_arkit(
         bd_i, bu_i = _idx(f"browDown{side}"), _idx(f"browOuterUp{side}")
         arkit[:, bd_i], arkit[:, bu_i] = _soft_mutex_pair(arkit[:, bd_i], arkit[:, bu_i], strength=0.60)
 
+    active_score = vocal_score if gestures is not None and cfg.vocal_strength > 0. else None
+    jaw_effort = arkit[:, _idx("jawOpen")].copy()
+    singing = (expression * min(1., cfg.vocal_strength) * np.clip(cfg.singing_detail, 0., 1.)
+               if active_score is not None else 0.)
     if framing is not None and cfg.distance_strength > 0.:
-        active_score = vocal_score if gestures is not None and cfg.vocal_strength > 0. else None
         protected = conflict if gestures is not None else np.maximum(anger_env, sad_env)
         apply_framing({name: arkit[:, i] for i, name in enumerate(ARKIT_52)},
                       framing, fps, cfg, active_score, authored_brow_energy, protected,
-                      _smooth_gaussian_1d)
+                      _smooth_gaussian_1d, singing=singing)
+
+    channels = {name: arkit[:, i] for i, name in enumerate(ARKIT_52)}
+    if gaze_response and n_frames >= max(5, round(.45 * fps)):
+        settle_lids(channels, linked_target, jaw_effort,
+                    _mmd("まばたき"), fps, gaze_response, _smooth_gaussian_1d)
+    if gestures is not None and cfg.phrase_detail > 0.:
+        phrase_timing(channels, fps, expression * min(1., cfg.phrase_detail),
+                      pb if cfg.include_brows else 0., ed, asym, yaw_deg, _mmd("まばたき"),
+                      active_score, jaw_effort, authored_brow_energy,
+                      conflict, gestures[1], _smooth_gaussian_1d)
+    if singing:
+        singing_release(channels, fps, singing, active_score, conflict, _smooth_gaussian_1d)
+
+    if link and cfg.expression_fit > 0.:
+        support_cheeks(channels, rig_travel, link * min(1., cfg.expression_fit), fps, _smooth_gaussian_1d)
+    if attention_mix:
+        attention_lids(channels, directed, rig_travel, fps, attention_mix, direction, _smooth_gaussian_1d)
+    if gestures is not None and cfg.phrase_character > 0.:
+        phrase_acting(channels, fps, expression * min(1., cfg.phrase_character),
+                      pb if cfg.include_brows else 0., ed, asym, yaw_deg,
+                      authored_brow_energy, conflict, active_score, direction, _smooth_gaussian_1d)
 
     restraint = float(np.clip(cfg.anime_restraint, 0.0, 1.0))
     if restraint > 0.0 and prof.anime_clamps:

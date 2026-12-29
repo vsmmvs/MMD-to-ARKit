@@ -111,6 +111,13 @@ class MMD2ARKIT_PT_main(bpy.types.Panel):
         relax = col.row()
         relax.enabled = row.enabled and p.gaze_lid_link > 0.
         relax.prop(p, "fixation_relax", slider=True)
+        response = col.row()
+        response.enabled = relax.enabled and p.fixation_relax > 0.
+        response.prop(p, "gaze_response", slider=True)
+        attention = col.column(align=True)
+        attention.enabled = relax.enabled
+        attention.prop(p, "expression_fit", slider=True)
+        attention.prop(p, "active_attention", slider=True)
         focus = col.row()
         focus.enabled = (relax.enabled and p.fixation_relax > 0. and p.include_mouth
                          and p.micro_expression_strength > 0.)
@@ -131,10 +138,17 @@ class MMD2ARKIT_PT_main(bpy.types.Panel):
         emotion.prop(p, "phrase_expression", slider=True)
         song = col.column(align=True)
         song.enabled = emotion.enabled and p.phrase_expression > 0.
+        song.prop(p, "phrase_detail", slider=True)
         song.prop(p, "vocal_path")
         if p.vocal_path.strip():
             song.prop(p, "vocal_start")
             song.prop(p, "vocal_strength", slider=True)
+            acting = song.row()
+            acting.enabled = p.vocal_strength > 0.
+            acting.prop(p, "phrase_character", slider=True)
+            singing = song.row()
+            singing.enabled = p.vocal_strength > 0.
+            singing.prop(p, "singing_detail", slider=True)
         col.prop(p, "adaptive_expression")
         if p.adaptive_expression:
             adaptive = col.column(align=True)
